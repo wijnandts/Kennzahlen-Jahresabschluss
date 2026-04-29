@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Betriebswirtschaftliche Kennzahlen – Erklärung und interaktive Übungen">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilanzkennzahlen – Erklärung</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#f5f2eb;--surface:#fffefb;--border:#ddd7ca;
+  --ink:#1a1714;--ink-light:#6b6460;
+  --accent:#b5301e;--accent-light:#fdf0ee;
+  --green:#1a6b3c;--green-light:#eaf4ee;
+  --gold:#a87b0a;--gold-light:#fdf8ec;
+  --blue:#1a3a6b;--blue-light:#eef2f9;
+  --purple:#5b2d9e;--purple-light:#f0eaff;
+  --radius:12px;
+  --shadow:0 1px 3px rgba(0,0,0,.05),0 4px 20px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:80px;}
+
+/* ── Sticky Header ── */
+header{
+  background:var(--ink);color:#fff;
+  padding:0 24px;height:56px;
+  display:flex;align-items:center;gap:14px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,.18);
+}
+header a{
+  color:rgba(255,255,255,.7);text-decoration:none;
+  font-size:.79rem;border:1px solid rgba(255,255,255,.22);
+  padding:5px 13px;border-radius:100px;white-space:nowrap;
+  transition:all .15s;flex-shrink:0;
+}
+header a:hover{background:rgba(255,255,255,.12);color:#fff;}
+header h1{font-family:'DM Serif Display',serif;font-size:1.35rem;font-weight:400;line-height:1.2;}
+.subtitle{font-size:.68rem;color:rgba(255,255,255,.45);margin-top:2px;letter-spacing:.06em;text-transform:uppercase;}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.header-right a{
+  font-size:.75rem;padding:4px 12px;
+  border:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.65);text-decoration:none;
+  border-radius:100px;transition:all .15s;
+}
+.header-right a:hover{background:rgba(255,255,255,.12);color:#fff;}
+.header-right a.active-link{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35);}
+
+/* ── TOC ── */
+.toc{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px 22px;
+  margin:28px auto 0;max-width:820px;
+  box-shadow:var(--shadow);
+}
+.toc h2{font-family:'DM Serif Display',serif;font-size:.95rem;font-weight:400;margin-bottom:12px;color:var(--ink-light);}
+.toc-liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px;list-style:none;}
+.toc-liste a{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;border-radius:8px;
+  color:var(--ink);text-decoration:none;font-size:.85rem;
+  transition:background .12s;
+}
+.toc-liste a:hover{background:var(--bg);}
+.toc-num{
+  font-family:'DM Mono',monospace;font-size:.72rem;
+  color:var(--ink-light);background:var(--bg);
+  padding:2px 7px;border-radius:10px;flex-shrink:0;
+}
+
+/* ── Content ── */
+.content{padding:28px 24px;max-width:820px;margin:0 auto;}
+
+section{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:28px;
+  margin-bottom:20px;box-shadow:var(--shadow);
+  scroll-margin-top:76px;
+  animation:fadeUp .35s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+section h2{font-family:'DM Serif Display',serif;font-size:1.55rem;font-weight:400;margin-bottom:6px;line-height:1.25;}
+section .lead{font-size:.85rem;color:var(--ink-light);margin-bottom:20px;font-style:italic;}
+section h3{font-size:.95rem;font-weight:600;margin:20px 0 8px;color:var(--ink);}
+section p{margin-bottom:12px;font-size:.92rem;line-height:1.7;}
+section p strong{color:var(--ink);}
+
+/* ── Formula ── */
+.formel-block{
+  background:var(--blue-light);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 18px;margin:16px 0;
+  font-family:'DM Mono',monospace;font-size:.86rem;color:var(--blue);line-height:1.7;
+}
+.formel-block .formel-zeile{margin-bottom:4px;}
+
+/* ── Tables ── */
+.btab{width:100%;border-collapse:collapse;font-size:.82rem;font-family:'DM Mono',monospace;margin:14px 0;}
+.btab th{
+  background:var(--ink);color:#fff;padding:8px 11px;
+  text-align:left;font-family:'DM Sans',sans-serif;
+  font-size:.73rem;font-weight:600;letter-spacing:.04em;
+}
+.btab td{padding:6px 11px;border-bottom:1px solid var(--border);}
+.btab tr:last-child td{border-bottom:none;}
+.btab tr:nth-child(even) td{background:#faf8f4;}
+.btab td:last-child,.btab td:nth-child(2){text-align:right;font-weight:500;}
+.btab .summe td{border-top:2px solid var(--border);font-weight:700;background:#efece4;}
+.btab .haben td:first-child{color:var(--ink-light);font-style:italic;}
+.btab .gruppe td{font-weight:700;color:var(--ink-light);font-size:.71rem;text-transform:uppercase;letter-spacing:.05em;background:#efece4;padding-top:9px;}
+
+/* ── Boxes ── */
+.beispiel{background:var(--gold-light);border-left:3px solid var(--gold);border-radius:8px;padding:14px 18px;margin:16px 0;}
+.beispiel-titel{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-weight:700;margin-bottom:8px;}
+.beispiel .rechnung,.beispiel .schritt{font-family:'DM Mono',monospace;font-size:.87rem;color:#7a5a08;margin:4px 0;line-height:1.5;}
+.beispiel .rechnung strong,.beispiel .schritt strong{color:var(--ink);}
+
+.merksatz{background:var(--green-light);border-left:3px solid var(--green);border-radius:8px;padding:14px 18px;margin:16px 0;font-size:.9rem;}
+.merksatz-titel{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--green);font-weight:700;margin-bottom:6px;}
+
+.achtung{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:8px;padding:14px 18px;margin:16px 0;font-size:.9rem;}
+.achtung-titel{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:6px;}
+
+.richtwert{
+  display:inline-block;background:var(--bg);border:1px solid var(--border);
+  padding:3px 10px;border-radius:20px;
+  font-size:.76rem;font-family:'DM Mono',monospace;color:var(--ink-light);margin-top:5px;
+}
+
+.uebersicht-box{background:var(--purple-light);border-left:3px solid var(--purple);border-radius:8px;padding:14px 18px;margin:16px 0;}
+.uebersicht-titel{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--purple);font-weight:700;margin-bottom:8px;}
+
+.zwei-spalten{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;}
+@media(max-width:600px){.zwei-spalten{grid-template-columns:1fr;}}
+
+/* ── CTA ── */
+.cta{
+  text-align:center;padding:36px 28px;
+  background:var(--ink);color:#fff;
+  border-radius:var(--radius);margin:32px 0;
+  box-shadow:var(--shadow);
+}
+.cta h2{font-family:'DM Serif Display',serif;font-size:1.45rem;margin-bottom:8px;color:#fff;}
+.cta p{color:rgba(255,255,255,.55);margin-bottom:20px;font-size:.9rem;}
+.cta a{
+  display:inline-block;background:var(--gold);color:var(--ink);
+  padding:11px 28px;border-radius:8px;text-decoration:none;
+  font-weight:600;font-size:.9rem;transition:transform .18s,box-shadow .18s;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+.cta a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.25);}
+
+@media(max-width:600px){
+  header{padding:0 14px;}
+  .toc{margin:20px 14px 0;padding:14px;}
+  .content{padding:20px 14px;}
+  section{padding:20px;}
+  section h2{font-size:1.3rem;}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html">← Übersicht</a>
+  <div>
+    <h1>Bilanzkennzahlen – Erklärung</h1>
+    <div class="subtitle">Strukturbilanz · Vermögen · Kapital · Liquidität</div>
+  </div>
+
+  <div class="header-right"><a href="uebung_bilanz.html">Zur Übung →</a></div>
+</header>
+
+<!-- Inhaltsverzeichnis -->
+<nav class="toc">
+  <h2>Inhalt</h2>
+  <ul class="toc-liste">
+    <li><a href="#strukturbilanz"><span class="toc-num">0</span>Die Strukturbilanz</a></li>
+    <li><a href="#anlageintensitaet"><span class="toc-num">1</span>Anlageintensität</a></li>
+    <li><a href="#umlaufintensitaet"><span class="toc-num">2</span>Umlaufintensität</a></li>
+    <li><a href="#ek-quote"><span class="toc-num">3</span>Eigenkapitalquote</a></li>
+    <li><a href="#fk-quote"><span class="toc-num">4</span>Fremdkapitalquote</a></li>
+    <li><a href="#anlagendeckung"><span class="toc-num">5</span>Anlagendeckung I</a></li>
+    <li><a href="#liquiditaet"><span class="toc-num">6</span>Liquiditätsgrad</a></li>
+  </ul>
+</nav>
+
+<div class="content">
+
+<!-- ════════════════════════════════════ Strukturbilanz -->
+<section id="strukturbilanz">
+  <h2>Die Strukturbilanz</h2>
+  <p class="lead">Bevor Kennzahlen berechnet werden können, wird die Bilanz aufbereitet.</p>
+
+  <p>Eine vollständige Bilanz mit allen Einzelpositionen ist meist unübersichtlich. Um sie analysieren zu können, fasst man verwandte Positionen zu Gesamtwerten zusammen – das Ergebnis ist die <strong>Strukturbilanz</strong>.</p>
+
+  <p>Aus der ausführlichen Schlussbilanz der Mediaworld e. K. wird so:</p>
+
+  <h3>Schlussbilanz Mediaworld e. K. (gekürzt)</h3>
+  <table class="btab">
+    <tr><th>Aktiva</th><th>(€)</th><th>Passiva</th><th>(€)</th></tr>
+    <tr><td>Grundstücke</td><td>170.000</td><td>Eigenkapital</td><td>744.000</td></tr>
+    <tr><td>Gebäude</td><td>387.000</td><td>Darlehensschuld</td><td>318.000</td></tr>
+    <tr><td>Fuhrpark</td><td>35.000</td><td>Verbindlichkeiten a. LL.</td><td>53.000</td></tr>
+    <tr><td>BGA</td><td>92.000</td><td></td><td></td></tr>
+    <tr><td>Warenbestand</td><td>273.000</td><td></td><td></td></tr>
+    <tr><td>Forderungen a. LL.</td><td>88.000</td><td></td><td></td></tr>
+    <tr><td>Bank</td><td>52.000</td><td></td><td></td></tr>
+    <tr><td>Kasse</td><td>18.000</td><td></td><td></td></tr>
+    <tr class="summe"><td>Summe</td><td>1.115.000</td><td>Summe</td><td>1.115.000</td></tr>
+  </table>
+
+  <h3>Strukturbilanz Mediaworld e. K.</h3>
+  <table class="btab">
+    <tr><th>Aktiva</th><th>(€)</th><th>Passiva</th><th>(€)</th></tr>
+    <tr><td>Anlagevermögen</td><td>684.000</td><td>Eigenkapital</td><td>744.000</td></tr>
+    <tr><td>Umlaufvermögen</td><td>431.000</td><td>Fremdkapital</td><td>371.000</td></tr>
+    <tr class="summe"><td>Summe</td><td>1.115.000</td><td>Summe</td><td>1.115.000</td></tr>
+  </table>
+
+  <div class="merksatz">
+    <div class="merksatz-titel">Merke</div>
+    <strong>Anlagevermögen</strong> = alle Positionen, die dem Unternehmen langfristig dienen (Grundstücke, Gebäude, Fuhrpark, BGA).<br>
+    <strong>Umlaufvermögen</strong> = alle Positionen, die kurzfristig umgesetzt werden (Warenbestand, Forderungen, Bank, Kasse).<br>
+    <strong>Fremdkapital</strong> = alles, was nicht Eigenkapital ist (Darlehen + Verbindlichkeiten).
+  </div>
+
+  <p>Mit der Strukturbilanz lassen sich nun die wesentlichen Bilanzkennzahlen berechnen. Im Folgenden werden alle sechs durchgegangen – jeweils anhand der Mediaworld e. K.</p>
+</section>
+
+<!-- ════════════════════════════════════ 1 Anlageintensität -->
+<section id="anlageintensitaet">
+  <h2>1. Anlageintensität</h2>
+  <p class="lead">Wie viel Prozent des Vermögens steckt im Anlagevermögen?</p>
+
+  <p>Die Anlageintensität zeigt, welcher Anteil des Gesamtvermögens langfristig im Unternehmen gebunden ist – z. B. in Gebäuden, Maschinen oder dem Fuhrpark.</p>
+
+  <div class="formel-block">Anlageintensität = (Anlagevermögen · 100) / Gesamtvermögen</div>
+
+  <div class="beispiel">
+    <div class="beispiel-titel">Beispiel Mediaworld e. K.</div>
+    <div class="rechnung">(684.000 · 100) / 1.115.000 = <strong>61,35 %</strong></div>
+  </div>
+
+  <p>61,35 % des Gesamtvermögens stecken in langfristig gebundenen Positionen. Da die Mediaworld e. K. eigene Gebäude besitzt, ist das ein realistischer Wert. Bei einem reinen Handelsbetrieb ohne eigene Immobilien wäre die Anlageintensität deutlich geringer.</p>
+
+  <div class="merksatz">
+    <div class="merksatz-titel">Aussagekraft</div>
+    Eine hohe Anlageintensität deutet auf hohe <strong>Fixkosten</strong> hin (Abschreibungen, Instandhaltung). Das Unternehmen ist bei Umsatzrückgängen weniger flexibel. Eine niedrige Anlageintensität spricht für mehr Flexibilität, da weniger Kapital langfristig gebunden ist.
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ 2 Umlaufintensität -->
+<section id="umlaufintensitaet">
+  <h2>2. Umlaufintensität</h2>
+  <p class="lead">Das Gegenstück zur Anlageintensität.</p>
+
+  <p>Die Umlaufintensität zeigt, wie viel Prozent des Gesamtvermögens kurzfristig umgesetzt werden – also Waren, Forderungen und liquide Mittel.</p>
+
+  <div class="formel-block">Umlaufintensität = (Umlaufvermögen · 100) / Gesamtvermögen</div>
+
+  <div class="beispiel">
+    <div class="beispiel-titel">Beispiel Mediaworld e. K.</div>
+    <div class="rechnung">(431.000 · 100) / 1.115.000 = <strong>38,65 %</strong></div>
+  </div>
+
+  <p>38,65 % des Gesamtvermögens sind Umlaufvermögen, hauptsächlich der Warenbestand. Das ist für ein Handelsunternehmen völlig in Ordnung.</p>
+
+  <div class="merksatz">
+    <div class="merksatz-titel">Hinweis</div>
+    Anlage- und Umlaufintensität ergeben zusammen immer <strong>100 %</strong>. Beide zusammen bilden das gesamte Vermögen ab. Die Berechnung der einen Kennzahl reicht daher rechnerisch aus.
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ 3 EK-Quote -->
+<section id="ek-quote">
+  <h2>3. Eigenkapitalquote</h2>
+  <p class="lead">Wie viel Prozent des Kapitals ist eigenes Geld?</p>
+
+  <p>Während die Vermögensstruktur (Anlage-/Umlaufintensität) die Aktivseite betrachtet, beschäftigt sich die Kapitalstruktur mit der Passivseite – also der Frage, woher das Geld kommt.</p>
+
+  <div class="formel-block">Eigenkapitalquote = (Eigenkapital · 100) / Gesamtkapital</div>
+
+  <div class="beispiel">
+    <div class="beispiel-titel">Beispiel Mediaworld e. K.</div>
+    <div class="rechnung">(744.000 · 100) / 1.115.000 = <strong>66,73 %</strong></div>
+  </div>
+
+  <p>Mit 66,73 % hat die Mediaworld e. K. eine sehr hohe Eigenkapitalquote. Im bundesdeutschen Durchschnitt liegt die Eigenkapitalquote mittelständischer Unternehmen bei ca. 25 %.</p>
+
+  <div class="merksatz">
+    <div class="merksatz-titel">Aussagekraft</div>
+    Eine hohe EK-Quote schafft <strong>Sicherheit</strong> und sorgt für ein besseres Banken-Rating. Verluste können zunächst aus dem Eigenkapital aufgefangen werden, ohne dass das Unternehmen sofort in Schwierigkeiten gerät.
+    <span class="richtwert">Richtwert mittelständische Unternehmen: ca. 25 %</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ 4 FK-Quote -->
+<section id="fk-quote">
+  <h2>4. Fremdkapitalquote</h2>
+  <p class="lead">Wie stark ist das Unternehmen von Gläubigern abhängig?</p>
+
+  <p>Die Fremdkapitalquote ist das rechnerische Gegenstück zur Eigenkapitalquote. Sie zeigt, welcher Anteil des Gesamtkapitals von außen finanziert wurde – durch Darlehen, Lieferantenkredite oder andere Verbindlichkeiten.</p>
+
+  <div class="formel-block">Fremdkapitalquote = (Fremdkapital · 100) / Gesamtkapital</div>
+
+  <div class="beispiel">
+    <div class="beispiel-titel">Beispiel Mediaworld e. K.</div>
+    <div class="rechnung">(371.000 · 100) / 1.115.000 = <strong>33,27 %</strong></div>
+  </div>
+
+  <p>Die Mediaworld e. K. ist nur zu rund einem Drittel fremdfinanziert. EK-Quote (66,73 %) und FK-Quote (33,27 %) ergeben zusammen 100 %.</p>
+
+  <div class="merksatz">
+    <div class="merksatz-titel">Aussagekraft</div>
+    Viel Fremdkapital bedeutet <strong>hohe Abhängigkeit</strong> von Banken und anderen Gläubigern. Das Fremdkapital muss verzinst und zurückgezahlt werden – das belastet das Unternehmen, besonders in schwachen Geschäftsjahren.
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ 5 Anlagendeckung I -->
+<section id="anlagendeckung">
+  <h2>5. Anlagendeckung I</h2>
+  <p class="lead">Ist das langfristig gebundene Vermögen auch langfristig finanziert?</p>
+
+  <p>Die Anlagendeckung I verbindet Aktiv- und Passivseite: Sie zeigt, wie viel des Anlagevermögens durch Eigenkapital gedeckt ist. Anlagevermögen steht dem Unternehmen langfristig zur Verfügung – also sollte es auch langfristig finanziert sein. Eigenkapital ist die langfristigste Finanzierung überhaupt.</p>
+
+  <div class="formel-block">Anlagendeckung I = (Eigenkapital · 100) / Anlagevermögen</div>
+
+  <div class="beispiel">
+    <div class="beispiel-titel">Beispiel Mediaworld e. K.</div>
+    <div class="rechnung">(744.000 · 100) / 684.000 = <strong>108,77 %</strong></div>
+  </div>
+
+  <p>Bei der Mediaworld e. K. ist das Anlagevermögen sogar zu mehr als 100 % durch Eigenkapital gedeckt – ein sehr guter Wert.</p>
+
+  <div class="merksatz">
+    <div class="merksatz-titel">Aussagekraft</div>
+    Liegt die Anlagendeckung I unter 100 %, ist das nicht automatisch schlimm: Ein Teil des Anlagevermögens wird dann durch <strong>langfristiges Fremdkapital</strong> (Darlehen) finanziert – das ist ebenfalls in Ordnung. Bedenklich wird es erst, wenn auch nach Hinzurechnen langfristiger Darlehen das Anlagevermögen nicht gedeckt ist.
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ 6 Liquiditätsgrad -->
+<section id="liquiditaet">
+  <h2>6. Liquiditätsgrad</h2>
+  <p class="lead">Kann das Unternehmen seine kurzfristigen Schulden sofort bezahlen?</p>
+
+  <p>Während die anderen Kennzahlen die Vermögens- und Kapitalstruktur betrachten, prüft der Liquiditätsgrad die <strong>Zahlungsfähigkeit</strong>. Konkret: Reicht das Bargeld plus Bankguthaben aus, um die kurzfristigen Verbindlichkeiten zu bezahlen?</p>
+
+  <div class="formel-block">Liquiditätsgrad = (Liquide Mittel · 100) / kurzfristiges Fremdkapital</div>
+
+  <p><strong>Wichtig:</strong> Für den Liquiditätsgrad reicht die Strukturbilanz nicht aus – man braucht die einzelnen Bilanzwerte (Kasse, Bank, Verbindlichkeiten a. LL.).</p>
+
+  <div class="beispiel">
+    <div class="beispiel-titel">Beispiel Mediaworld e. K.</div>
+    <div class="rechnung">Liquide Mittel = Bank 52.000 + Kasse 18.000 = 70.000 €<br>
+    Kurzfr. FK = Verbindlichkeiten a. LL. 53.000 €<br>
+    (70.000 · 100) / 53.000 = <strong>132,08 %</strong></div>
+  </div>
+
+  <p>Die Mediaworld e. K. könnte ihre kurzfristigen Schulden sofort bezahlen und hätte sogar noch Geld übrig.</p>
+
+  <div class="merksatz">
+    <div class="merksatz-titel">Richtwert</div>
+    Der Liquiditätsgrad sollte bei etwa <strong>20 %</strong> liegen, sodass das Unternehmen mindestens ein Fünftel seiner kurzfristigen Schulden jederzeit sofort begleichen kann.
+    <span class="richtwert">Richtwert: ca. 20 %</span>
+  </div>
+
+  <div class="merksatz" style="background:#fdf0ee;border-color:var(--accent);color:var(--accent)">
+    <div class="merksatz-titel" style="color:var(--accent)">Achtung</div>
+    Eine Bilanz ist immer eine <strong>Zeitpunktbetrachtung</strong> – sie wird zum Geschäftsjahresende erstellt. Schon am nächsten Tag kann der Liquiditätsgrad ganz anders aussehen, etwa wenn eine Rechnung bezahlt oder eine Forderung beglichen wird.
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <h2>Bereit zum Üben?</h2>
+  <p>Drei Schwierigkeitsstufen mit Aufgaben aus realen Bilanzen, integriertem Taschenrechner und Lösungshilfen.</p>
+  <a href="uebung_bilanz.html">Zur Übung →</a>
+</div>
+
+</div>
+</body>
+</html>

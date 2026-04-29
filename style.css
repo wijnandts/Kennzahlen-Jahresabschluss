@@ -1,0 +1,1491 @@
+/* ============================================================
+   style.css – Finanzbuchhaltung Lern-App
+   Design-System | Version 1.0
+   ============================================================ */
+
+
+/* ============================================================
+   1. DESIGN TOKENS & CSS-VARIABLEN
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+
+  /* --- Farbpalette: Primär --- */
+  --primary-50:  #eff6ff;
+  --primary-100: #dbeafe;
+  --primary-200: #bfdbfe;
+  --primary-300: #93c5fd;
+  --primary-400: #60a5fa;
+  --primary-500: #3b82f6;
+  --primary-600: #2563eb;   /* Haupt-Primärfarbe */
+  --primary-700: #1d4ed8;
+  --primary-800: #1e40af;
+  --primary-900: #1e3a8a;
+
+  /* --- Farbpalette: Sekundär / Grau --- */
+  --secondary-50:  #f8fafc;
+  --secondary-100: #f1f5f9;
+  --secondary-200: #e2e8f0;
+  --secondary-300: #cbd5e1;
+  --secondary-400: #94a3b8;
+  --secondary-500: #64748b;   /* Haupt-Sekundärfarbe */
+  --secondary-600: #475569;
+  --secondary-700: #334155;
+  --secondary-800: #1e293b;
+  --secondary-900: #0f172a;
+
+  /* --- Semantische Farben --- */
+  --success:       #22c55e;
+  --success-light: #dcfce7;
+  --success-dark:  #15803d;
+  --error:         #ef4444;
+  --error-light:   #fee2e2;
+  --error-dark:    #b91c1c;
+  --warning:       #f59e0b;
+  --warning-light: #fef3c7;
+  --warning-dark:  #92400e;
+  --info:          #0ea5e9;
+  --info-light:    #e0f2fe;
+  --info-dark:     #0369a1;
+
+  /* --- Typografie --- */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'DM Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  --text-xs:   0.75rem;    /*  12px */
+  --text-sm:   0.875rem;   /*  14px */
+  --text-base: 1rem;       /*  16px */
+  --text-lg:   1.125rem;   /*  18px */
+  --text-xl:   1.25rem;    /*  20px */
+  --text-2xl:  1.5rem;     /*  24px */
+  --text-3xl:  1.875rem;   /*  30px */
+  --text-4xl:  2.25rem;    /*  36px */
+
+  /* --- Abstände --- */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* --- Oberflächen & Hintergrund --- */
+  --bg:          #f4f6fb;
+  --surface:     #ffffff;
+  --surface-2:   #f8fafc;
+  --border:      #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* --- Text --- */
+  --ink:         #0f172a;
+  --ink-muted:   #475569;
+  --ink-faint:   #94a3b8;
+
+  /* --- Effekte --- */
+  --radius-sm:   6px;
+  --radius:      10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  --shadow-sm:  0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow:     0 4px 12px rgba(15, 23, 42, 0.08), 0 1px 4px rgba(15, 23, 42, 0.05);
+  --shadow-md:  0 8px 24px rgba(15, 23, 42, 0.10), 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-lg:  0 16px 40px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.08);
+
+  --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-bottom: var(--space-16);
+}
+
+img, svg { display: block; max-width: 100%; }
+
+a {
+  color: var(--primary-600);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover { color: var(--primary-700); text-decoration: underline; }
+
+ul, ol { padding-left: var(--space-6); }
+
+p + p { margin-top: var(--space-3); }
+
+
+/* ============================================================
+   3. TYPOGRAFIE-HIERARCHIE
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+h1 { font-size: var(--text-4xl); margin-bottom: var(--space-4); }
+h2 { font-size: var(--text-3xl); margin-bottom: var(--space-3); }
+h3 { font-size: var(--text-2xl); margin-bottom: var(--space-3); }
+h4 {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+h5 {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-2);
+}
+
+.lead {
+  font-size: var(--text-lg);
+  color: var(--ink-muted);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+}
+
+code, kbd {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--secondary-100);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.1em 0.4em;
+  color: var(--primary-700);
+}
+
+
+/* ============================================================
+   4. LAYOUT – CONTAINER & GRID-UTILITIES
+   ============================================================ */
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+}
+
+.container-sm  { max-width: 600px; margin-inline: auto; padding-inline: var(--space-5); }
+.container-lg  { max-width: 1100px; margin-inline: auto; padding-inline: var(--space-5); }
+.container-full { width: 100%; padding-inline: var(--space-5); }
+
+/* Flexbox Utilities */
+.flex        { display: flex; }
+.flex-col    { display: flex; flex-direction: column; }
+.flex-wrap   { flex-wrap: wrap; }
+.items-start  { align-items: flex-start; }
+.items-center { align-items: center; }
+.items-end    { align-items: flex-end; }
+.justify-start   { justify-content: flex-start; }
+.justify-center  { justify-content: center; }
+.justify-end     { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+.gap-2  { gap: var(--space-2); }
+.gap-3  { gap: var(--space-3); }
+.gap-4  { gap: var(--space-4); }
+.gap-6  { gap: var(--space-6); }
+.gap-8  { gap: var(--space-8); }
+.flex-1 { flex: 1; }
+
+/* Grid Utilities */
+.grid        { display: grid; }
+.grid-2      { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+.grid-3      { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.grid-auto   { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
+.col-span-2  { grid-column: span 2; }
+.col-span-3  { grid-column: span 3; }
+
+/* Spacing Utilities */
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mt-8 { margin-top: var(--space-8); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-3 { margin-bottom: var(--space-3); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.mb-8 { margin-bottom: var(--space-8); }
+.p-4  { padding: var(--space-4); }
+.p-6  { padding: var(--space-6); }
+.px-4 { padding-inline: var(--space-4); }
+.py-4 { padding-block: var(--space-4); }
+
+/* Responsive Breakpoint: Tablet */
+@media (max-width: 768px) {
+  .grid-2,
+  .grid-3 { grid-template-columns: 1fr; }
+  .col-span-2,
+  .col-span-3 { grid-column: span 1; }
+  .hide-mobile { display: none; }
+}
+
+
+/* ============================================================
+   5. HEADER & NAVIGATION
+   ============================================================ */
+
+.app-header {
+  background: var(--secondary-900);
+  color: #fff;
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--primary-600);
+}
+
+.app-header h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 400;
+  color: #fff;
+  margin: 0;
+}
+
+.app-header .subtitle {
+  font-size: var(--text-xs);
+  color: var(--secondary-400);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-top: 2px;
+}
+
+.app-header .nav-back {
+  color: var(--secondary-300);
+  font-size: var(--text-sm);
+  border: 1px solid var(--secondary-600);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.app-header .nav-back:hover {
+  background: var(--secondary-700);
+  color: #fff;
+  text-decoration: none;
+}
+
+.app-header .spacer { flex: 1; }
+
+/* Nav-Chips / Pill-Links */
+.nav-pills {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+}
+
+.nav-pills a {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--secondary-600);
+  background: var(--secondary-100);
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+
+.nav-pills a:hover,
+.nav-pills a.active {
+  background: var(--primary-600);
+  color: #fff;
+  border-color: var(--primary-600);
+  text-decoration: none;
+}
+
+/* Inhaltsverzeichnis */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-5) var(--space-6);
+  margin: var(--space-6) 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.toc-title {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-muted);
+  margin-bottom: var(--space-3);
+}
+
+.toc-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-1);
+  list-style: none;
+  padding: 0;
+}
+
+.toc-list a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  transition: background var(--transition);
+}
+
+.toc-list a:hover {
+  background: var(--secondary-100);
+  text-decoration: none;
+}
+
+.toc-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--primary-600);
+  background: var(--primary-50);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  min-width: 28px;
+  text-align: center;
+}
+
+
+/* ============================================================
+   6. CARD-KOMPONENTE
+   ============================================================ */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-slow), transform var(--transition-slow);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: var(--shadow);
+}
+
+/* Card-Varianten */
+.card--flat {
+  box-shadow: none;
+}
+
+.card--raised {
+  box-shadow: var(--shadow-md);
+}
+
+.card--interactive {
+  cursor: pointer;
+}
+
+.card--interactive:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Card mit farbigem Akzent-Balken oben */
+.card--accent-top::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--primary-600);
+}
+
+.card--success::before { background: var(--success); }
+.card--error::before   { background: var(--error); }
+.card--warning::before { background: var(--warning); }
+
+/* Card-Header */
+.card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.card__title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0;
+}
+
+.card__subtitle {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-style: italic;
+  margin-top: var(--space-1);
+}
+
+.card__badge {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--primary-50);
+  color: var(--primary-700);
+  border: 1px solid var(--primary-200);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Card-Body */
+.card__body { font-size: var(--text-sm); color: var(--ink); }
+
+/* Card-Footer */
+.card__footer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* Aufgaben-Karte */
+.task-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--space-6);
+}
+
+.task-card__step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--primary-600);
+  background: var(--primary-50);
+  border: 1px solid var(--primary-200);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-3);
+}
+
+.task-card__question {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.5;
+  margin-bottom: var(--space-4);
+}
+
+
+/* ============================================================
+   7. T-KONTO-KOMPONENTE
+   ============================================================ */
+
+/* Wrapper für mehrere T-Konten nebeneinander */
+.t-accounts-row {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin: var(--space-4) 0;
+}
+
+/* Einzelnes T-Konto */
+.t-account {
+  flex: 1;
+  min-width: 240px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Kopfzeile des T-Kontos */
+.t-account__header {
+  background: var(--secondary-800);
+  color: #fff;
+  text-align: center;
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid var(--secondary-900);
+}
+
+/* Konten-Art Badge (optional) */
+.t-account__type {
+  font-size: var(--text-xs);
+  font-weight: 400;
+  opacity: 0.7;
+  display: block;
+  margin-top: 1px;
+  font-family: var(--font-body);
+}
+
+/* Soll / Haben Spalten-Header */
+.t-account__columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.t-account__col-label {
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  background: var(--secondary-50);
+}
+
+.t-account__col-label--soll {
+  border-right: 1px solid var(--border-strong);
+}
+
+/* Die eigentliche T-Konto-Fläche mit Mittellinie */
+.t-account__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 120px;
+}
+
+/* Mittellinie (Border zwischen Soll und Haben) */
+.t-account__soll {
+  border-right: 2px solid var(--secondary-700);
+  padding: var(--space-2) var(--space-3);
+}
+
+.t-account__haben {
+  padding: var(--space-2) var(--space-3);
+}
+
+/* Einzel-Buchungszeile */
+.t-account__entry {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  border-bottom: 1px dashed var(--border);
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+
+.t-account__entry:last-child {
+  border-bottom: none;
+}
+
+.t-account__entry-text {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.t-account__entry-amount {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Saldo-Zeile */
+.t-account__saldo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  background: var(--secondary-50);
+  border-top: 2px solid var(--secondary-700);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-muted);
+  grid-column: 1 / -1;
+}
+
+.t-account__saldo-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+/* Farbliche Varianten für Konten-Typen */
+.t-account--aktiv .t-account__header  { background: var(--primary-700); }
+.t-account--passiv .t-account__header { background: var(--secondary-700); }
+.t-account--aufwand .t-account__header { background: #7c3aed; }
+.t-account--ertrag .t-account__header  { background: var(--success-dark); }
+
+/* Interaktives T-Konto: Eingabefelder in Zellen */
+.t-account--interactive .t-account__body {
+  min-height: 160px;
+}
+
+.t-account__entry-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink);
+  padding: var(--space-1) 0;
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.t-account__entry-input:focus {
+  border-bottom-color: var(--primary-600);
+}
+
+.t-account__entry-input::placeholder {
+  color: var(--ink-faint);
+}
+
+/* Abschluss-Linie unter dem T-Konto */
+.t-account__footer {
+  border-top: 3px double var(--secondary-700);
+  padding: var(--space-2) var(--space-3);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  background: var(--secondary-50);
+}
+
+.t-account__total {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+  text-align: right;
+  border-top: 1px solid var(--secondary-700);
+  padding-top: var(--space-1);
+}
+
+
+/* ============================================================
+   8. FORMULAR-ELEMENTE & INPUT-FIELDS
+   ============================================================ */
+
+/* Basis-Label */
+.form-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: var(--space-2);
+}
+
+.form-label .required {
+  color: var(--error);
+  margin-left: var(--space-1);
+}
+
+.form-hint {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  margin-top: var(--space-1);
+}
+
+.form-group {
+  margin-bottom: var(--space-5);
+}
+
+/* Standard Input-Field */
+.input-field {
+  display: block;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.input-field::placeholder {
+  color: var(--ink-faint);
+}
+
+.input-field:hover {
+  border-color: var(--primary-400);
+}
+
+.input-field:focus {
+  border-color: var(--primary-600);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.input-field:disabled {
+  background: var(--secondary-100);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+  border-color: var(--border);
+}
+
+/* Validierungs-Zustände */
+.input-field--success {
+  border-color: var(--success);
+}
+
+.input-field--success:focus {
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+}
+
+.input-field--error {
+  border-color: var(--error);
+  background: #fff8f8;
+}
+
+.input-field--error:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+}
+
+/* Buchungssatz-spezifisches Input (Monospace für Kontonummern) */
+.input-field--booking {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+}
+
+/* Dropdown / Select */
+.select-field {
+  display: block;
+  width: 100%;
+  padding: var(--space-3) var(--space-10) var(--space-3) var(--space-4);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--ink);
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2364748b' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.select-field:focus {
+  border-color: var(--primary-600);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Buchungssatz-Layout (Konto | Betrag | Gegenkonto) */
+.booking-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-3);
+}
+
+.booking-row__separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.booking-row__amount {
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .booking-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ============================================================
+   9. BUTTONS
+   ============================================================ */
+
+/* Basis-Button */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--radius);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition);
+  user-select: none;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Primär-Button */
+.btn-primary {
+  background: var(--primary-600);
+  color: #fff;
+  border-color: var(--primary-600);
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+  background: var(--primary-700);
+  border-color: var(--primary-700);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+  color: #fff;
+  text-decoration: none;
+}
+
+.btn-primary:active {
+  background: var(--primary-800);
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Sekundär-Button */
+.btn-secondary {
+  background: var(--surface);
+  color: var(--secondary-700);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  background: var(--secondary-50);
+  border-color: var(--secondary-400);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.btn-secondary:active {
+  background: var(--secondary-100);
+  transform: translateY(0);
+}
+
+/* Erfolg-Button */
+.btn-success {
+  background: var(--success);
+  color: #fff;
+  border-color: var(--success);
+  box-shadow: 0 1px 3px rgba(34, 197, 94, 0.25);
+}
+
+.btn-success:hover {
+  background: var(--success-dark);
+  border-color: var(--success-dark);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+  transform: translateY(-1px);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Danger-Button */
+.btn-danger {
+  background: var(--error);
+  color: #fff;
+  border-color: var(--error);
+}
+
+.btn-danger:hover {
+  background: var(--error-dark);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Ghost-Button */
+.btn-ghost {
+  background: transparent;
+  color: var(--primary-600);
+  border-color: transparent;
+}
+
+.btn-ghost:hover {
+  background: var(--primary-50);
+  border-color: var(--primary-200);
+  text-decoration: none;
+}
+
+/* Größen-Varianten */
+.btn-sm {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--text-base);
+  border-radius: var(--radius-lg);
+}
+
+/* Volle Breite */
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+
+/* Button-Gruppe */
+.btn-group {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-group--right {
+  justify-content: flex-end;
+}
+
+.btn-group--center {
+  justify-content: center;
+}
+
+/* Ripple-Effekt (JS-gesteuert) */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0);
+  transition: background var(--transition);
+}
+
+.btn:active::after {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* ============================================================
+   10. FEEDBACK-NACHRICHTEN & ANIMATIONEN
+   ============================================================ */
+
+/* Basis-Feedback */
+.feedback-message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  animation: feedbackAppear 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  margin: var(--space-4) 0;
+}
+
+.feedback-message__icon {
+  font-size: var(--text-lg);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.feedback-message__content { flex: 1; }
+
+.feedback-message__title {
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+  display: block;
+}
+
+.feedback-message__text {
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* Erfolg */
+.feedback-message--success {
+  background: var(--success-light);
+  border-color: var(--success);
+  color: var(--success-dark);
+}
+
+/* Fehler */
+.feedback-message--error {
+  background: var(--error-light);
+  border-color: var(--error);
+  color: var(--error-dark);
+  animation: feedbackAppear 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+             shake 0.5s ease-in-out 0.1s;
+}
+
+/* Warnung */
+.feedback-message--warning {
+  background: var(--warning-light);
+  border-color: var(--warning);
+  color: var(--warning-dark);
+}
+
+/* Info */
+.feedback-message--info {
+  background: var(--info-light);
+  border-color: var(--info);
+  color: var(--info-dark);
+}
+
+/* Inline-Feedback (kleiner, innerhalb von Formularen) */
+.feedback-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  margin-top: var(--space-2);
+  animation: feedbackAppear 0.25s ease both;
+}
+
+.feedback-inline--success { color: var(--success-dark); }
+.feedback-inline--error   { color: var(--error-dark);   }
+
+/* Ergebnis-Overlay (für Aufgaben-Auswertung) */
+.result-overlay {
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  text-align: center;
+  animation: feedbackAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.result-overlay--correct {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  border: 2px solid var(--success);
+}
+
+.result-overlay--wrong {
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  border: 2px solid var(--error);
+}
+
+.result-overlay__icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: var(--space-3);
+  animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+}
+
+.result-overlay__title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  margin-bottom: var(--space-2);
+}
+
+.result-overlay__hint {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  font-style: italic;
+  margin-bottom: var(--space-5);
+}
+
+/* Toast-Benachrichtigung */
+.toast {
+  position: fixed;
+  bottom: var(--space-6);
+  right: var(--space-6);
+  z-index: 999;
+  max-width: 360px;
+  background: var(--secondary-900);
+  color: #fff;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--text-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  animation: slideUpIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.toast--success { border-left: 4px solid var(--success); }
+.toast--error   { border-left: 4px solid var(--error);   }
+.toast--warning { border-left: 4px solid var(--warning); }
+
+.toast.is-hiding {
+  animation: slideDownOut 0.25s ease forwards;
+}
+
+/* Fortschritts-Balken */
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--secondary-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin: var(--space-4) 0;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-500), var(--primary-600));
+  border-radius: var(--radius-full);
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-bar__fill--success {
+  background: linear-gradient(90deg, var(--success), var(--success-dark));
+}
+
+
+/* ============================================================
+   11. FORMEL & INFORMATIONS-BLÖCKE
+   ============================================================ */
+
+/* Formel-Kasten */
+.formula-block {
+  background: var(--primary-50);
+  border-left: 4px solid var(--primary-600);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: var(--space-4) var(--space-5);
+  margin: var(--space-4) 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  color: var(--primary-800);
+  line-height: 1.7;
+}
+
+.formula-block strong {
+  color: var(--primary-900);
+  font-weight: 600;
+}
+
+/* Info-Block */
+.info-block {
+  background: var(--info-light);
+  border-left: 4px solid var(--info);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: var(--space-4) var(--space-5);
+  margin: var(--space-4) 0;
+  font-size: var(--text-sm);
+  color: var(--info-dark);
+}
+
+/* Merke-Block */
+.memo-block {
+  background: var(--warning-light);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-5);
+  margin: var(--space-4) 0;
+  font-size: var(--text-sm);
+  color: var(--warning-dark);
+  position: relative;
+}
+
+.memo-block::before {
+  content: '📌';
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  font-size: var(--text-lg);
+}
+
+/* Tabellen (Buchhaltung / Bilanz) */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  margin: var(--space-4) 0;
+}
+
+.data-table th {
+  background: var(--secondary-800);
+  color: #fff;
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.data-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.data-table tr:last-child td { border-bottom: none; }
+
+.data-table tr:nth-child(even) td {
+  background: var(--surface-2);
+}
+
+.data-table tr:hover td {
+  background: var(--primary-50);
+}
+
+.data-table td:last-child,
+.data-table td.text-right { text-align: right; font-weight: 500; }
+
+.data-table .row--total td {
+  border-top: 2px solid var(--secondary-700);
+  font-weight: 700;
+  background: var(--secondary-50);
+}
+
+/* Score / Fortschritts-Chip */
+.score-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-family: var(--font-mono);
+}
+
+.score-chip--good    { background: var(--success-light); color: var(--success-dark); }
+.score-chip--medium  { background: var(--warning-light); color: var(--warning-dark); }
+.score-chip--bad     { background: var(--error-light);   color: var(--error-dark);   }
+
+
+/* ============================================================
+   12. ANIMATIONEN & KEYFRAMES
+   ============================================================ */
+
+@keyframes feedbackAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-6px); }
+  30%       { transform: translateX(5px); }
+  45%       { transform: translateX(-4px); }
+  60%       { transform: translateX(3px); }
+  75%       { transform: translateX(-2px); }
+}
+
+@keyframes bounceIn {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.2); }
+  80%  { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUpIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes slideDownOut {
+  from { transform: translateY(0);    opacity: 1; }
+  to   { transform: translateY(20px); opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes spinIn {
+  from { transform: rotate(-90deg); opacity: 0; }
+  to   { transform: rotate(0deg);   opacity: 1; }
+}
+
+/* Zustandsklassen */
+.is-loading  { animation: pulse 1.5s ease-in-out infinite; }
+.is-hidden   { display: none !important; }
+.is-visible  { display: flex !important; }
+.fade-in     { animation: fadeIn 0.3s ease both; }
+
+
+/* ============================================================
+   13. UTILITY-KLASSEN (HILFREICH)
+   ============================================================ */
+
+/* Text-Ausrichtung */
+.text-left   { text-align: left; }
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+
+/* Text-Farben */
+.text-primary   { color: var(--primary-600); }
+.text-muted     { color: var(--ink-muted); }
+.text-faint     { color: var(--ink-faint); }
+.text-success   { color: var(--success-dark); }
+.text-error     { color: var(--error-dark); }
+.text-warning   { color: var(--warning-dark); }
+
+/* Font */
+.font-mono    { font-family: var(--font-mono); }
+.font-display { font-family: var(--font-display); }
+.font-bold    { font-weight: 700; }
+.font-medium  { font-weight: 500; }
+
+/* Trennlinie */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: var(--space-6) 0;
+}
+
+/* Sektions-Wrapper */
+.section-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Skeleton-Loader */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--secondary-100) 25%,
+    var(--secondary-200) 50%,
+    var(--secondary-100) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes skeletonShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+
+/* ============================================================
+   14. RESPONSIVE & DRUCKANSICHT
+   ============================================================ */
+
+@media (max-width: 480px) {
+  :root {
+    --text-4xl: 1.75rem;
+    --text-3xl: 1.5rem;
+    --text-2xl: 1.25rem;
+  }
+
+  .t-accounts-row {
+    flex-direction: column;
+  }
+
+  .t-account {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .card { padding: var(--space-4); }
+  .section-block { padding: var(--space-4); }
+  .task-card { padding: var(--space-4); }
+  .toast { right: var(--space-3); left: var(--space-3); max-width: unset; }
+}
+
+@media print {
+  .app-header, .btn, .btn-group, .toast { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card, .section-block, .task-card { box-shadow: none; border: 1px solid #ccc; }
+  .t-account { border: 1px solid #000; }
+  .t-account__header { background: #333 !important; -webkit-print-color-adjust: exact; }
+}

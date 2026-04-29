@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="Betriebswirtschaftliche Kennzahlen – Erklärung und interaktive Übungen">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umschlagskennzahlen – Erklärung</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#f5f2eb;--surface:#fffefb;--border:#ddd7ca;
+  --ink:#1a1714;--ink-light:#6b6460;
+  --accent:#b5301e;--accent-light:#fdf0ee;
+  --green:#1a6b3c;--green-light:#eaf4ee;
+  --gold:#a87b0a;--gold-light:#fdf8ec;
+  --blue:#1a3a6b;--blue-light:#eef2f9;
+  --purple:#5b2d9e;--purple-light:#f0eaff;
+  --radius:12px;
+  --shadow:0 1px 3px rgba(0,0,0,.05),0 4px 20px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;padding-bottom:80px;}
+
+/* ── Sticky Header ── */
+header{
+  background:var(--ink);color:#fff;
+  padding:0 24px;height:56px;
+  display:flex;align-items:center;gap:14px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,.18);
+}
+header a{
+  color:rgba(255,255,255,.7);text-decoration:none;
+  font-size:.79rem;border:1px solid rgba(255,255,255,.22);
+  padding:5px 13px;border-radius:100px;white-space:nowrap;
+  transition:all .15s;flex-shrink:0;
+}
+header a:hover{background:rgba(255,255,255,.12);color:#fff;}
+header h1{font-family:'DM Serif Display',serif;font-size:1.35rem;font-weight:400;line-height:1.2;}
+.subtitle{font-size:.68rem;color:rgba(255,255,255,.45);margin-top:2px;letter-spacing:.06em;text-transform:uppercase;}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.header-right a{
+  font-size:.75rem;padding:4px 12px;
+  border:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.65);text-decoration:none;
+  border-radius:100px;transition:all .15s;
+}
+.header-right a:hover{background:rgba(255,255,255,.12);color:#fff;}
+.header-right a.active-link{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35);}
+
+/* ── TOC ── */
+.toc{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px 22px;
+  margin:28px auto 0;max-width:820px;
+  box-shadow:var(--shadow);
+}
+.toc h2{font-family:'DM Serif Display',serif;font-size:.95rem;font-weight:400;margin-bottom:12px;color:var(--ink-light);}
+.toc-liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:4px;list-style:none;}
+.toc-liste a{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 10px;border-radius:8px;
+  color:var(--ink);text-decoration:none;font-size:.85rem;
+  transition:background .12s;
+}
+.toc-liste a:hover{background:var(--bg);}
+.toc-num{
+  font-family:'DM Mono',monospace;font-size:.72rem;
+  color:var(--ink-light);background:var(--bg);
+  padding:2px 7px;border-radius:10px;flex-shrink:0;
+}
+
+/* ── Content ── */
+.content{padding:28px 24px;max-width:820px;margin:0 auto;}
+
+section{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:28px;
+  margin-bottom:20px;box-shadow:var(--shadow);
+  scroll-margin-top:76px;
+  animation:fadeUp .35s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+section h2{font-family:'DM Serif Display',serif;font-size:1.55rem;font-weight:400;margin-bottom:6px;line-height:1.25;}
+section .lead{font-size:.85rem;color:var(--ink-light);margin-bottom:20px;font-style:italic;}
+section h3{font-size:.95rem;font-weight:600;margin:20px 0 8px;color:var(--ink);}
+section p{margin-bottom:12px;font-size:.92rem;line-height:1.7;}
+section p strong{color:var(--ink);}
+
+/* ── Formula ── */
+.formel-block{
+  background:var(--blue-light);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 18px;margin:16px 0;
+  font-family:'DM Mono',monospace;font-size:.86rem;color:var(--blue);line-height:1.7;
+}
+.formel-block .formel-zeile{margin-bottom:4px;}
+
+/* ── Tables ── */
+.btab{width:100%;border-collapse:collapse;font-size:.82rem;font-family:'DM Mono',monospace;margin:14px 0;}
+.btab th{
+  background:var(--ink);color:#fff;padding:8px 11px;
+  text-align:left;font-family:'DM Sans',sans-serif;
+  font-size:.73rem;font-weight:600;letter-spacing:.04em;
+}
+.btab td{padding:6px 11px;border-bottom:1px solid var(--border);}
+.btab tr:last-child td{border-bottom:none;}
+.btab tr:nth-child(even) td{background:#faf8f4;}
+.btab td:last-child,.btab td:nth-child(2){text-align:right;font-weight:500;}
+.btab .summe td{border-top:2px solid var(--border);font-weight:700;background:#efece4;}
+.btab .haben td:first-child{color:var(--ink-light);font-style:italic;}
+.btab .gruppe td{font-weight:700;color:var(--ink-light);font-size:.71rem;text-transform:uppercase;letter-spacing:.05em;background:#efece4;padding-top:9px;}
+
+/* ── Boxes ── */
+.beispiel{background:var(--gold-light);border-left:3px solid var(--gold);border-radius:8px;padding:14px 18px;margin:16px 0;}
+.beispiel-titel{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-weight:700;margin-bottom:8px;}
+.beispiel .rechnung,.beispiel .schritt{font-family:'DM Mono',monospace;font-size:.87rem;color:#7a5a08;margin:4px 0;line-height:1.5;}
+.beispiel .rechnung strong,.beispiel .schritt strong{color:var(--ink);}
+
+.merksatz{background:var(--green-light);border-left:3px solid var(--green);border-radius:8px;padding:14px 18px;margin:16px 0;font-size:.9rem;}
+.merksatz-titel{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--green);font-weight:700;margin-bottom:6px;}
+
+.achtung{background:var(--accent-light);border-left:3px solid var(--accent);border-radius:8px;padding:14px 18px;margin:16px 0;font-size:.9rem;}
+.achtung-titel{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700;margin-bottom:6px;}
+
+.richtwert{
+  display:inline-block;background:var(--bg);border:1px solid var(--border);
+  padding:3px 10px;border-radius:20px;
+  font-size:.76rem;font-family:'DM Mono',monospace;color:var(--ink-light);margin-top:5px;
+}
+
+.uebersicht-box{background:var(--purple-light);border-left:3px solid var(--purple);border-radius:8px;padding:14px 18px;margin:16px 0;}
+.uebersicht-titel{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--purple);font-weight:700;margin-bottom:8px;}
+
+.zwei-spalten{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0;}
+@media(max-width:600px){.zwei-spalten{grid-template-columns:1fr;}}
+
+/* ── CTA ── */
+.cta{
+  text-align:center;padding:36px 28px;
+  background:var(--ink);color:#fff;
+  border-radius:var(--radius);margin:32px 0;
+  box-shadow:var(--shadow);
+}
+.cta h2{font-family:'DM Serif Display',serif;font-size:1.45rem;margin-bottom:8px;color:#fff;}
+.cta p{color:rgba(255,255,255,.55);margin-bottom:20px;font-size:.9rem;}
+.cta a{
+  display:inline-block;background:var(--gold);color:var(--ink);
+  padding:11px 28px;border-radius:8px;text-decoration:none;
+  font-weight:600;font-size:.9rem;transition:transform .18s,box-shadow .18s;
+  box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+.cta a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.25);}
+
+@media(max-width:600px){
+  header{padding:0 14px;}
+  .toc{margin:20px 14px 0;padding:14px;}
+  .content{padding:20px 14px;}
+  section{padding:20px;}
+  section h2{font-size:1.3rem;}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html">← Übersicht</a>
+  <div>
+    <h1>Umschlagskennzahlen</h1>
+    <div class="subtitle">Erklärung · Formeln · Beispiele</div>
+  </div>
+
+  <div class="header-right"><a href="uebung_umschlag.html">Zur Übung →</a></div>
+</header>
+
+<nav class="toc">
+  <h2>Inhalt</h2>
+  <ul class="toc-liste">
+    <li><a href="#was-sind"><span class="toc-num">0</span>Was sind Umschlagskennzahlen?</a></li>
+    <li><a href="#gk-umschlag"><span class="toc-num">1</span>GK-Umschlagshäufigkeit</a></li>
+    <li><a href="#ek-umschlag"><span class="toc-num">2</span>EK-Umschlagshäufigkeit</a></li>
+    <li><a href="#vergleich"><span class="toc-num">3</span>Vergleich & Zusammenfassung</a></li>
+  </ul>
+</nav>
+
+<div class="content">
+
+<section id="was-sind">
+  <h2>Was sind Umschlagskennzahlen?</h2>
+  <p class="lead">Wie oft erneuert sich eine Kapitalposition durch den Umsatz?</p>
+  <p>Die Rentabilitätskennzahlen messen, wie viel Gewinn ein Unternehmen im Verhältnis zum eingesetzten Kapital erzielt. Die <strong>Umschlagskennzahlen</strong> ergänzen dies: Sie zeigen, wie effizient das eingesetzte Kapital in Umsatz umgewandelt wird.</p>
+  <p>Ein Unternehmen kann auch bei niedriger Gewinnmarge erfolgreich sein, wenn es sehr hohe Umsätze mit wenig Kapital erzielt – das zeigen erst die Umschlagskennzahlen.</p>
+  <p>Das Buch behandelt zwei Umschlagskennzahlen, beide mit den gleichen Ausgangsdaten wie die Rentabilitätskennzahlen:</p>
+  <div class="hinweis" style="background:#f0ede6;border-radius:6px;padding:9px 12px;font-size:0.82rem;color:var(--ink-light);margin:12px 0;">
+    <strong>Datengrundlage Mediaworld e. K.:</strong> Ø GK = 1.015.000 € · Ø EK = 719.000 € · Umsatzerlöse = 4.730.500 €
+  </div>
+</section>
+
+<section id="gk-umschlag">
+  <h2>1. Gesamtkapitalumschlagshäufigkeit</h2>
+  <p class="lead">Wie oft wurde das Gesamtkapital durch Umsatz erwirtschaftet?</p>
+  <p>Diese Kennzahl gibt an, wie viele Euro Umsatz mit einem Euro Gesamtkapital erzielt wurden. Je höher der Wert, desto effizienter setzt das Unternehmen sein Kapital ein.</p>
+  <div class="formel-block">GK-Umschlagshäufigkeit = Umsatzerlöse / durchschnittliches Gesamtkapital</div>
+  <div class="beispiel">
+    <div class="beispiel-titel">Beispiel Mediaworld e. K.</div>
+    <div class="schritt">GK-Umschlagshäufigkeit = 4.730.500 / 1.015.000 = <strong>4,66</strong></div>
+  </div>
+  <p>Das Gesamtkapital hat sich im Jahr <strong>4,66-mal</strong> durch Umsatz erneuert. Mit jedem Euro Gesamtkapital wurden 4,66 Euro Umsatz erzielt.</p>
+  <div class="merksatz">
+    <div class="merksatz-titel">Achtung: Kein Prozentwert!</div>
+    Das Ergebnis ist eine <strong>reine Zahl</strong> (Häufigkeit) – es wird <strong>nicht</strong> mit 100 multipliziert. Ein Wert von 4,66 bedeutet: 4,66-mal pro Jahr.
+  </div>
+</section>
+
+<section id="ek-umschlag">
+  <h2>2. Eigenkapitalumschlagshäufigkeit</h2>
+  <p class="lead">Wie oft wurde das Eigenkapital durch Umsatz erwirtschaftet?</p>
+  <p>Ähnlich wie die GK-Umschlagshäufigkeit, aber bezogen allein auf das Eigenkapital. Da das EK kleiner als das GK ist, fällt dieser Wert stets höher aus.</p>
+  <div class="formel-block">EK-Umschlagshäufigkeit = Umsatzerlöse / durchschnittliches Eigenkapital</div>
+  <div class="beispiel">
+    <div class="beispiel-titel">Beispiel Mediaworld e. K.</div>
+    <div class="schritt">EK-Umschlagshäufigkeit = 4.730.500 / 719.000 = <strong>6,58</strong></div>
+  </div>
+  <p>Mit jedem Euro Eigenkapital wurden 6,58 Euro Umsatz erzielt. Das EK arbeitet intensiver als das GK – weil es kleiner ist, muss es mehr „leisten".</p>
+  <div class="merksatz">
+    <div class="merksatz-titel">Aussagekraft</div>
+    Eine hohe Umschlagshäufigkeit ist ein Zeichen für effizientes Wirtschaften. Im Handel sind die Werte wegen des hohen Umsatzvolumens typischerweise höher als in der Industrie.
+  </div>
+</section>
+
+<section id="vergleich">
+  <h2>3. Vergleich & Zusammenfassung</h2>
+  <p class="lead">Umschlags- und Rentabilitätskennzahlen zusammen lesen.</p>
+  <div class="uebersicht-box">
+    <div class="uebersicht-titel">Alle 5 Kennzahlen der Mediaworld e. K. im Überblick</div>
+    <table class="btab" style="margin-top:6px">
+      <tr><th>Kennzahl</th><th>Formel</th><th>Ergebnis</th><th>Einheit</th></tr>
+      <tr><td>EK-Rentabilität</td><td>(Gewinn · 100) / Ø EK</td><td>12,38</td><td>%</td></tr>
+      <tr><td>GK-Rentabilität</td><td>(G + FK-Zinsen) · 100 / Ø GK</td><td>10,64</td><td>%</td></tr>
+      <tr><td>Umsatzrentabilität</td><td>(Gewinn · 100) / Umsatz</td><td>1,88</td><td>%</td></tr>
+      <tr><td>GK-Umschlagshäufigkeit</td><td>Umsatz / Ø GK</td><td>4,66</td><td>Zahl</td></tr>
+      <tr><td>EK-Umschlagshäufigkeit</td><td>Umsatz / Ø EK</td><td>6,58</td><td>Zahl</td></tr>
+    </table>
+  </div>
+  <div class="achtung">
+    <div class="achtung-titel">Zeitpunktbetrachtung beachten</div>
+    Alle Kennzahlen beziehen sich auf ein Geschäftsjahr. Ein einzelner Wert sagt wenig aus – aussagekräftig wird die Analyse erst im <strong>Zeitreihenvergleich</strong> (mehrere Jahre) oder im <strong>Branchenvergleich</strong> (ähnliche Unternehmen).
+  </div>
+</section>
+
+<div class="cta">
+  <h2>Bereit zum Üben?</h2>
+  <p>Drei Stufen mit eigenen Unternehmen, Jahresvergleich und vollständiger Fallstudie.</p>
+  <a href="uebung_umschlag.html">Zur Übung →</a>
+</div>
+
+</div>
+</body>
+</html>
